@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#031522">
+  <meta name="description" content="AHOGADO: un duelo de preguntas entre amigos. Cada respuesta puede subir el agua.">
+  <title>AHOGADO — Duelo de preguntas</title>
+</head>
+<body>
+  <div id="startup" class="startup-screen" aria-label="Presentación de AHOGADO">
+    <video id="intro-video" class="startup-video" muted playsinline preload="auto"></video>
+    <div class="startup-shade"></div>
+    <div class="startup-content">
+      <div class="startup-emblem"><span class="emblem-wave"></span><span class="emblem-wave second"></span></div>
+      <p class="startup-kicker">DOS JUGADORES · UNA PISCINA</p>
+      <h1>AHOGADO</h1>
+      <p id="startup-label" class="startup-label">DESPIERTA BAJO EL AGUA</p>
+      <div class="startup-progress"><span id="startup-progress-fill"></span></div>
+      <div class="startup-controls"><button id="intro-sound-toggle" class="skip-intro" type="button" hidden>Activar sonido</button></div>
+    <button id="skip-intro" class="skip-intro skip-intro-top" type="button" hidden>OMITIR ↗</button>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <header class="topline">
+      <a class="brand" href="#home" aria-label="AHOGADO, inicio">
+        <span class="brand-icon"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>AHOGADO</strong><small>EL DUELO DE PREGUNTAS</small></span>
+      </a>
+      <button id="sound-toggle" class="sound-toggle" data-act="sound" aria-label="Activar o silenciar sonidos">SONIDO ACTIVADO</button>
+    </header>
+
+    <section id="home" class="home-screen screen-active">
+      <div class="home-hero">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-waterline"></div>
+        <span class="hero-kicker">¿TE ATREVES A JUGAR?</span>
+        <h1>Que no te<br><em>llegue el agua.</em></h1>
+        <p>Pregunta, responde y decide. Una respuesta incorrecta acerca a tu rival a la superficie.</p>
+        <div class="hero-stats"><span><b>02</b> JUGADORES</span><i></i><span><b>01</b> GANADOR</span></div>
+      </div>
+
+      <div class="setup-card">
+        <div class="section-heading"><span class="step-index">01</span><div><span class="eyebrow">PREPARA TU PERFIL</span><h2>¿Quién entra al agua?</h2></div></div>
+        <label class="field-label" for="name">Tu nombre <small>Máximo 16 caracteres</small></label>
+        <input id="name" maxlength="16" placeholder="Escribe tu nombre" autocomplete="nickname">
+        <div class="picker-heading"><span>Elige tu personaje</span><small>4 personajes</small></div>
+        <div id="picker" class="character-picker"></div>
+      </div>
+
+      <div class="action-card">
+        <div class="section-heading"><span class="step-index">02</span><div><span class="eyebrow">EMPIEZA EL DUELO</span><h2>Entra a la piscina</h2></div></div>
+        <button class="create-button" data-act="create"><span><small>CREA UNA SALA PRIVADA</small><strong>Crear partida</strong></span><b aria-hidden="true">↗</b></button>
+        <div class="join-box">
+          <div><span class="eyebrow">¿YA TIENES INVITACIÓN?</span><p>Introduce el código de tu rival.</p></div>
+          <div class="join-controls"><input id="code" maxlength="5" placeholder="CÓDIGO" aria-label="Código de sala" autocomplete="off"><button data-act="join" aria-label="Unirme a la sala">Unirme</button></div>
+        </div>
+      </div>
+      <p class="home-footnote"><span></span> PARTIDAS PRIVADAS PARA DOS JUGADORES</p>
+    </section>
+
+    <section id="lobby" class="lobby-screen" hidden>
+      <div class="lobby-glow"></div>
+      <span class="eyebrow">SALA PRIVADA CREADA</span>
+      <h1>Tu piscina<br>está preparada.</h1>
+      <p class="lobby-description">Comparte este código. Tu rival podrá entrar desde su dispositivo.</p>
+      <div class="room-code-wrap"><span class="eyebrow">CÓDIGO DE PARTIDA</span><h2 id="room"></h2></div>
+      <button class="create-button" data-act="share"><span><small>ENVÍA LA INVITACIÓN</small><strong>Invitar a un amigo</strong></span><b aria-hidden="true">↗</b></button>
+      <div class="waiting-status"><span class="waiting-pulse"></span><div><strong>Esperando al segundo jugador</strong><small>La partida comienza cuando se conecte.</small></div></div>
+      <button class="text-action" data-act="leave">Cancelar y salir</button>
+    </section>
+
+    <section id="game" class="game-screen" hidden>
+      <header class="game-header">
+        <div><span class="eyebrow">DUELO EN CURSO</span><strong id="status">RONDA 1</strong></div>
+        <button class="text-action compact" data-act="leave">Salir de la partida</button>
+      </header>
+      <div id="stage" class="game-stage" aria-label="Piscina y personajes"></div>
+      <div class="reaction-bar" aria-label="Reacciones rápidas">
+        <span class="reaction-label">REACCIONES</span>
+        <button data-taunt="splash" aria-label="Lanzar un chapuzón"><img src="/fx/splash.png" alt=""><span>Chapuzón</span></button>
+        <button data-taunt="bubble" aria-label="Enviar burbujas"><img src="/fx/bubble.png" alt=""><span>Burbujas</span></button>
+        <button data-taunt="heart" aria-label="Enviar corazón"><img src="/fx/heart.png" alt=""><span>Corazón</span></button>
+        <button data-taunt="sparkle" aria-label="Enviar destello"><img src="/fx/sparkle.png" alt=""><span>Destello</span></button>
+      </div>
+      <div id="panel" class="panel-card" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="loading-screen" class="loading-screen" hidden aria-live="polite" aria-label="Cargando partida">
+    <div class="loading-water"><span></span><span></span><span></span></div>
+    <span class="eyebrow">AHOGADO · MULTIJUGADOR</span>
+    <h2>Preparando la piscina</h2>
+    <p id="loading-label">CARGANDO PERSONAJES Y ESCENARIO</p>
+    <div class="loading-progress"><span id="loading-progress-fill"></span></div>
+    <strong id="loading-percent">0%</strong>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
