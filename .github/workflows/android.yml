@@ -37,6 +37,9 @@ jobs:
       - name: Crear plataforma Android
         run: npx cap add android
 
+      - name: Generar iconos Android
+        run: npx capacitor-assets generate --android --iconBackgroundColor "#00AEEF"
+
       - name: Sincronizar Capacitor
         run: npx cap sync android
 
